@@ -3,7 +3,7 @@ import re
 from typing import Generator
 from .match import ContentMatch, search_file
 
-def search_files(search_directory: pathlib.Path, query: re.Pattern | str, is_regex=False, case_sensitive=False, suffix=None) -> Generator[ContentMatch] | None:
+def search_files(search_directory: pathlib.Path, query: re.Pattern | str, is_regex=False, case_sensitive=False, suffix=None) -> Generator[ContentMatch | None]:
 
     """This function does an unindexed search of the files in a directory. It runs as a generator and yields ContentMatch objects for each file that has a match. It can be used to search for a string or a regex pattern in the contents of files in a directory and its subdirectories. It can also filter by file extension if specified."""    
     

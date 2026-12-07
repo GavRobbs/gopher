@@ -17,7 +17,9 @@ def sample_dir(tmp_path):
     root_md_file.write_text("# Programming\nPython is useful.\nJava is also useful.")
 
     root_binary_file = tmp_path / "binary.bin"
-    root_binary_file.write_bytes(b"\x01\x02\x03\x04")
+    #\xff is an invalid utf-8 character, so this file should be skipped by the search function,
+    # even if it contains the search term "Python"
+    root_binary_file.write_bytes(b"Python is useful.\xff")
 
     root_empty_file = tmp_path / "empty.txt"
     root_empty_file.write_text("")
@@ -83,6 +85,21 @@ def test_extension_only_search(sample_dir):
 
     expected_results.sort(key=lambda x: str(x.filepath))
     results.sort(key=lambda x: str(x.filepath))
+    assert results == expected_results
+
+def test_sort_limit(sample_dir):
+
+    #Test sorting by filename and limiting the number of results to 1
+    expected_results = [
+        match.ContentMatch(sample_dir / "notes.txt", [(2, "Read a book.")]),
+        ]
+    results = [result for result in search.search_files(sample_dir, "read") if result is not None]
+
+    #Sort by filename
+    results.sort(key=lambda x: str(x.filepath))
+    #Limit to 1 result
+    results = results[0:1]
+
     assert results == expected_results
 
 
