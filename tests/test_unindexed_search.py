@@ -1,6 +1,6 @@
 import pytest
-import utils.search as search
-import utils.match as match
+import src.gopher.utils.search as search
+import src.gopher.utils.match as match
 
 @pytest.fixture
 def sample_dir(tmp_path):
@@ -101,6 +101,12 @@ def test_sort_limit(sample_dir):
     results = results[0:1]
 
     assert results == expected_results
+
+def test_invalid_directory(sample_dir):
+    #Test searching in an invalid directory
+    invalid_dir = sample_dir / "non_existent_directory"
+    results = [result for result in search.search_files(invalid_dir, "Python") if result is not None]
+    assert results == []
 
 
 

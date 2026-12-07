@@ -1,11 +1,11 @@
 import argparse
-import utils.search
+from .utils import search
 import re
 import sys
 from pathlib import Path
 
-if __name__ == "__main__":
 
+def main():
     parser = argparse.ArgumentParser(prog="gopher")
     parser.add_argument("directory", help="The directory you want to search in")
     parser.add_argument("query", help="The query string, either as text or regex")
@@ -38,7 +38,7 @@ if __name__ == "__main__":
         if args.regex:
             search_term = re.compile(search_term, re.IGNORECASE if not args.case_sensitive else 0)
 
-        for result in utils.search.search_files(search_directory=search_directory, query=search_term, suffix=args.ext, is_regex=args.regex, case_sensitive=args.case_sensitive):
+        for result in search.search_files(search_directory=search_directory, query=search_term, suffix=args.ext, is_regex=args.regex, case_sensitive=args.case_sensitive):
             if result is not None:
                 content_matches.append(result)
                 print("\r\033[2K\033[33mSearching" + "." * dots + "\033[0m", end="", flush=True)
@@ -66,3 +66,6 @@ if __name__ == "__main__":
     except re.error:
         print("Invalid regex! \r\n")
         sys.exit(1)
+
+if __name__ == "__main__":
+    main()

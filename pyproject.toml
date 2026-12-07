@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name="Gopher"
+version = "0.1.0"
+authors = [
+    { name="Gavin Robinson", email="gavin.robinson@example.com"},
+]
+description = "A simple command-line text search tool."
+readme = "README.md"
+license = { file="LICENSE" }
+dependencies = []
+requires-python = ">=3.13"
+
+[project.urls]
+Homepage = "https://github.com/GavRobbs/gopher"
+
+[project.scripts]
+gopher = "gopher.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
