@@ -1,9 +1,9 @@
 import pathlib
 import re
 from typing import Generator
-from .match import ContentMatch, check_match, search_file
+from .match import ContentMatch, search_file
 
-def search_files(search_directory: pathlib.Path, query: re.Pattern | str, is_regex=False, case_sensitive=False, suffix=None) -> Generator[ContentMatch]:
+def search_files(search_directory: pathlib.Path, query: re.Pattern | str, is_regex=False, case_sensitive=False, suffix=None) -> Generator[ContentMatch] | None:
 
     """This function does an unindexed search of the files in a directory. It runs as a generator and yields ContentMatch objects for each file that has a match. It can be used to search for a string or a regex pattern in the contents of files in a directory and its subdirectories. It can also filter by file extension if specified."""    
     
@@ -17,9 +17,6 @@ def search_files(search_directory: pathlib.Path, query: re.Pattern | str, is_reg
                 if final_file_path.suffix.lower() != suffix.lower():
                     continue
         
-            cm = None
-            try:
-                cm = search_file(final_file_path, query, is_regex=is_regex, case_sensitive=case_sensitive)
-                yield cm
-            except Exception as e:
-                raise e
+            
+            cm = search_file(final_file_path, query, is_regex=is_regex, case_sensitive=case_sensitive)
+            yield cm

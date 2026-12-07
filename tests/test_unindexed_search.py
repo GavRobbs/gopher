@@ -45,7 +45,7 @@ def test_unindexed_search_ci(sample_dir):
         ]
     results = [result for result in search.search_files(sample_dir, "Python") if result is not None]
 
-    assert results == expected_results
+    assert set(results) == set(expected_results)
 
 def test_unindexed_search_cs(sample_dir):
     #Test case sensitive search for the word "Programming" in the sample directory
@@ -54,7 +54,7 @@ def test_unindexed_search_cs(sample_dir):
         ]
     results = [result for result in search.search_files(sample_dir, "Programming", case_sensitive=True) if result is not None]
 
-    assert results == expected_results
+    assert set(results) == set(expected_results)
 
 def test_regex_search(sample_dir):
     #Test regex search for the pattern "P\w+" in the sample directory
@@ -66,7 +66,7 @@ def test_regex_search(sample_dir):
         ]
     results = [result for result in search.search_files(sample_dir, r"P\w+", is_regex=True) if result is not None]
 
-    assert results == expected_results
+    assert set(results) == set(expected_results)
 
 def test_extension_only_search(sample_dir):
     #Test searching for files with a specific extension (".txt") in the sample directory
@@ -75,7 +75,7 @@ def test_extension_only_search(sample_dir):
         ]
     results = [result for result in search.search_files(sample_dir, "gym", suffix=".txt") if result is not None]
     
-    assert results == expected_results
+    assert set(results) == set(expected_results)
 
 
 

@@ -54,7 +54,7 @@ def search_file(fp : Path, query: str | re.Pattern, is_regex: bool, case_sensiti
     cm = None
 
     try:
-        with fp.open(mode="r") as file:
+        with fp.open(mode="r", encoding="utf-8") as file:
             for line_number, line in enumerate(file, start=1):
     
                 if check_match(query, line, case_sensitive=case_sensitive, is_regex=is_regex):
@@ -64,7 +64,5 @@ def search_file(fp : Path, query: str | re.Pattern, is_regex: bool, case_sensiti
                         cm.lines.append((line_number, line.rstrip()))
     except (UnicodeDecodeError, OSError):
         cm = None
-    except re.error as e:
-        raise e
 
     return cm

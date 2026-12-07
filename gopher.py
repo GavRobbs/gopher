@@ -17,9 +17,12 @@ if __name__ == "__main__":
     args = parser.parse_args()    
 
     search_directory = Path(args.directory)
-    search_term = args.query
 
-    search_limit = None
+    if not search_directory.is_dir():
+        print(f"{search_directory} is not a valid directory!")
+        sys.exit(1)
+
+    search_term = args.query
 
     search_limit = args.limit
     if search_limit is not None:
@@ -33,7 +36,7 @@ if __name__ == "__main__":
     try:
 
         if args.regex:
-            search_term = re.compile(search_term)
+            search_term = re.compile(search_term, re.IGNORECASE if not args.case_sensitive else 0)
 
         for result in utils.search.search_files(search_directory=search_directory, query=search_term, suffix=args.ext, is_regex=args.regex, case_sensitive=args.case_sensitive):
             if result is not None:
