@@ -10,7 +10,7 @@ authors = [
 ]
 description = "A simple command-line text search tool."
 readme = "README.md"
-license = { file="LICENSE" }
+license = { file="LICENSE.md" }
 dependencies = []
 requires-python = ">=3.13"
 

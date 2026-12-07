@@ -30,7 +30,7 @@ class ContentMatch:
         return test_self_set == test_other_set
 
 def check_match(query: str | re.Pattern, line: str, is_regex: bool, case_sensitive: bool) -> bool:
-    """ Checks if a query string matches the line, either as a case sensitive or insensitive string or as a regex. Regex is case insensitive by default, but can be made case sensitive by passing the case_sensitive parameter as True. Returns True if there is a match, False otherwise"""
+    """ Checks if a query string matches the line, either as a case sensitive or insensitive string or as a regex. Regex is case sensitive by default, but the program technically overrides it with its default case insensitive behavior. Returns True if there is a match, False otherwise"""
     if not is_regex:
         if case_sensitive:
             if query in line:
