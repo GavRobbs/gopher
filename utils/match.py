@@ -48,7 +48,7 @@ def check_match(query: str | re.Pattern, line: str, is_regex: bool, case_sensiti
     else:
         return True
 
-def search_file(fp : Path, query: str | re.Pattern, is_regex: bool, case_sensitive: bool) -> ContentMatch:
+def search_file(fp : Path, query: str | re.Pattern, is_regex: bool, case_sensitive: bool) -> ContentMatch | None:
     """ Searches a specified file to get all the line numbers at which a specific word is found"""
 
     cm = None

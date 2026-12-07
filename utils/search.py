@@ -20,11 +20,6 @@ def search_files(search_directory: pathlib.Path, query: re.Pattern | str, is_reg
             cm = None
             try:
                 cm = search_file(final_file_path, query, is_regex=is_regex, case_sensitive=case_sensitive)
-            except (UnicodeDecodeError, OSError):
-                cm = None
-            except re.error as e:
-                raise e
-            finally:
                 yield cm
-
-    yield None
+            except Exception as e:
+                raise e

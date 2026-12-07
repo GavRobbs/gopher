@@ -1,6 +1,7 @@
 import argparse
 import utils.search
 import re
+import sys
 from pathlib import Path
 
 if __name__ == "__main__":
@@ -57,6 +58,8 @@ if __name__ == "__main__":
         for content in content_matches:
             print(content)
         print("\r\n")
+        sys.exit(0)
 
     except re.error:
         print("Invalid regex! \r\n")
+        sys.exit(1)
