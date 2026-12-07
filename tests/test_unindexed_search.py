@@ -1,6 +1,6 @@
 import pytest
-import src.gopher.utils.search as search
-import src.gopher.utils.match as match
+import gopher.utils.search as search
+import gopher.utils.match as match
 
 @pytest.fixture
 def sample_dir(tmp_path):
