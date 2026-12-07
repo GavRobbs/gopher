@@ -12,7 +12,6 @@ if __name__ == "__main__":
     parser.add_argument('-c', "--case-sensitive", action="store_true", help="Enable case sensitive search.")
     parser.add_argument("-s", "--sort", choices=["filename", "count", "none"], default="none", help= "Sort the results by filename or number of matching lines or traversal order")
     parser.add_argument("-l", "--limit", type=int, default=None, help="Maximum number of matching files")
-    parser.add_argument("-m", "--mode", default='c', help="Look for (d)irectories only, (f)iles only, (c)ontent only or (a)ll of the above. Options can also be stacked.")
     parser.add_argument("--ext", help="Only search in files with a specified extension (don't forget the leading dot) eg. --ext .py")
     args = parser.parse_args()    
 
@@ -26,14 +25,9 @@ if __name__ == "__main__":
         #Just in case anyone wants to get clever with negative numbers
         search_limit = abs(search_limit)
 
-    file_matches = []
-    directory_matches = []
     content_matches = []
 
     dots = 0
-    check_dirs = True if 'a' in args.mode or 'd' in args.mode else False
-    check_files = True if 'a' in args.mode or 'f' in args.mode else False
-    check_content = True if 'a' in args.mode or 'c' in args.mode else False
 
     try:
 
@@ -48,22 +42,21 @@ if __name__ == "__main__":
 
         print("\r\033[2K\033[33mComplete!\033[0m", flush=True)
 
-        if check_content:
-            print("\033[34mMatching file contents: \033[0m")
-            if args.sort:
+        print("\033[34mMatching file contents: \033[0m")
+        if args.sort:
 
-                if args.sort == 'count':
-                    content_matches.sort(key=lambda x: len(x.lines), reverse=True)
-                elif args.sort == 'filename':
-                    content_matches.sort(key=lambda x: str(x.filepath).casefold())
-                else:
-                    pass
+            if args.sort == 'count':
+                content_matches.sort(key=lambda x: len(x.lines), reverse=True)
+            elif args.sort == 'filename':
+                content_matches.sort(key=lambda x: str(x.filepath).casefold())
+            else:
+                pass
 
-            if search_limit is not None:
-                content_matches = content_matches[0 : search_limit]
-            for content in content_matches:
-                print(content)
-            print("\r\n")
+        if search_limit is not None:
+            content_matches = content_matches[0 : search_limit]
+        for content in content_matches:
+            print(content)
+        print("\r\n")
 
     except re.error:
         print("Invalid regex! \r\n")
